@@ -14,6 +14,24 @@
 4. Choose repository visibility, licence, owners, branch rules, and dependency policy.
    Acceptance: CI required on protected main; release environment/permissions reviewed.
 
+## P1 - Live Kafka lab (target v0.3)
+
+- [ ] Add a Simulation / Live Kafka mode selector and a separate execution adapter.
+- [ ] Extend the disposable Docker fixture into a local lab lifecycle (start, stop,
+  reset, health checks and cleanup); retain the validation fixture separately.
+- [ ] Implement a local backend using Kafka Admin and producer/consumer clients for
+  real topics, partition expansion, workloads, consumer groups and replica reassignment.
+- [ ] Drive topology, ISR, leadership, lag and traffic from observed Kafka state;
+  collect real broker CPU and request metrics and label unavailable measurements.
+- [ ] Support broker outage, CPU pressure, reassignment and consumer lag exercises
+  with evidence-based hints and verified recovery. Live autosolve must use bounded,
+  approved operations; no pause, rewind or deterministic replay of a live cluster.
+- [ ] Restrict destructive operations to owned disposable lab containers; bind the
+  backend locally, enforce resource limits and reject production endpoints.
+- [ ] Acceptance: run the live lab end to end against pinned Kafka, verify real
+  administrative changes and record delivery, recover a stopped broker, and clean
+  up all lab resources. Preserve the existing browser-only simulation mode.
+
 ## P1 - Make the core teaching journey stronger
 
 - Add guided prediction/observation prompts and a structured debrief tied to event
@@ -41,7 +59,7 @@
 
 ## P3 - Shared or live systems (separate security design)
 
-Accounts, cloud project sharing, instructor views, telemetry, and real-cluster labs
+Accounts, cloud project sharing, instructor views, telemetry, and hosted real-cluster labs
 need privacy requirements, access control, rate/resource limits, auditability, and
 isolated infrastructure. A hosted lab must use disposable approved operations, not
 arbitrary commands or production-cluster endpoints.
