@@ -25,7 +25,7 @@ jobs:
         run: mkdir -p artifacts && npm run test:coverage > artifacts/coverage.txt
       - name: Upload test evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: engine-evidence
           path: artifacts/
@@ -49,7 +49,7 @@ jobs:
       - run: python -m playwright install --with-deps chromium
       - name: Native HTTP, ES-module worker, and IndexedDB browser journeys
         run: npm run test:e2e
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: browser-evidence
