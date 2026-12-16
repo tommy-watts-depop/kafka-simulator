@@ -1,0 +1,10 @@
+Built in-memory browser-test transport (not a shipping artifact).
+test_17_autosolve_each_stock_exercise_uses_normal_recovery (test_app.BrowserJourneys.test_17_autosolve_each_stock_exercise_uses_normal_recovery) ... ok
+test_18_autosolve_stop_and_manual_override (test_app.BrowserJourneys.test_18_autosolve_stop_and_manual_override) ... ok
+test_19_expansion_dialog_mobile_keyboard_and_limits (test_app.BrowserJourneys.test_19_expansion_dialog_mobile_keyboard_and_limits) ... ok
+test_20_expansion_export_import_replay (test_app.BrowserJourneys.test_20_expansion_export_import_replay) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 16.119s
+
+OK

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Build, observe and recover a simulated Kafka cluster. A local-first, interactive learning laboratory.">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <title>Kafka Flight Lab</title>
+</head>
+<body>
+<a class="skip-link" href="#workspace">Skip to the cluster</a>
+<header class="topbar">
+  <div class="brand"><div class="brand-icon" id="brand-icon"></div><div><div class="brand-name">KAFKA FLIGHT LAB</div><div class="brand-sub">A playground for distributed thinking.</div></div></div>
+  <div class="top-actions"><span class="top-note">Break it here. Understand it everywhere.</span><span class="pill">ENGINEERING PREVIEW / 0.1</span><button class="btn small ghost" id="about">Model &amp; limitations</button></div>
+</header>
+<main class="app">
+  <section class="hero"><div><div class="eyebrow mint">BUILD &middot; OBSERVE &middot; RECOVER</div><h1>Your cluster, in motion.</h1><p>Change a setting. Trigger an incident. See why it matters.</p></div>
+    <div class="transport"><span class="timer" id="clock">SIM 00:00</span><button id="play" class="btn primary" aria-label="Pause simulation">Pause</button><button id="step" class="btn" title="Pause and advance one simulated second">Step +1s</button><label class="sr-only" for="speed">Simulation speed</label><select id="speed"><option value="0.5">0.5x</option><option value="1" selected>1x</option><option value="2">2x</option><option value="4">4x</option></select><button class="btn ghost" id="reset">Reset</button></div>
+  </section>
+  <nav class="mode-bar" aria-label="Learning mode"><div class="tabs"><button class="tab active" id="sandbox-tab">Sandbox</button><span class="tab-label">Operations lab</span><span class="mode-name" id="mode-name">Free-build sandbox</span></div><div class="file-actions"><span class="saved-state" id="saved-state">Local-first &middot; no account</span><button class="btn small" id="save">Save</button><button class="btn small ghost" id="load">Load</button><button class="btn small ghost" id="export">Export</button><button class="btn small ghost" id="import">Import</button><input type="file" accept="application/json,.json" id="import-file" hidden></div></nav>
+  <div class="scenarios" id="scenarios" aria-label="Choose an exercise"></div>
+  <div class="replay-strip" id="replay-strip" hidden><span><strong>REPLAY</strong> &middot; Recorded commands are applied at their original times. Editing creates a new branch.</span><span id="replay-time"></span></div>
+  <div class="workspace" id="workspace" tabindex="-1">
+    <div class="main-column">
+      <section class="panel topology-panel" aria-labelledby="cluster-heading">
+        <div class="panel-head"><div><h2 id="cluster-heading"><span class="mint">&#9670;</span> <label class="sr-only" for="topic-select">Visible topic</label><select id="topic-select" class="heading-select"></select><span class="pill" id="partition-count">6 partitions</span></h2><p id="cluster-subtitle" class="panel-sub">learning-cluster / replication factor 3 / select a broker or partition</p></div><div class="head-actions"><span class="pill status" id="cluster-health">Healthy</span><button class="btn small" id="add-broker">+ Broker</button><button class="btn small" id="add-topic">+ Topic</button><button class="btn small" id="increase-partitions">+ Partitions</button></div></div>
+        <div class="canvas-container"><svg id="topology" viewBox="0 0 1100 435" aria-label="Interactive cluster topology" role="group"></svg></div>
+        <div class="legend"><div><span><i class="key mint-bg"></i>Produce / leader</span><span><i class="key blue-bg"></i>Replica / follower</span><span><i class="key violet-bg"></i>Fetch / consume</span></div><span>Sampled flows, not individual records</span></div>
+        <div class="selection-bar"><div><strong id="selection-title">Broker 1</strong><p id="selection-detail">Select a broker to inspect its replicas.</p></div><div><button class="btn small ghost" id="restore">Restore all</button><button class="btn small danger" id="toggle-broker">Stop broker</button></div></div>
+      </section>
+      <section class="metrics" aria-label="Live metrics">
+        <article class="panel metric"><div class="metric-label">Acknowledged writes</div><div class="metric-value" id="metric-throughput">0 <small>rec/s</small></div><p id="metric-throughput-foot">720 offered /s</p><svg class="spark" id="spark-throughput" viewBox="0 0 220 30" aria-hidden="true"></svg></article>
+        <article class="panel metric"><div class="metric-label">Committed consumer lag</div><div class="metric-value" id="metric-lag">0 <small>records</small></div><p id="metric-lag-foot">Fetched, processed, committed</p><svg class="spark violet" id="spark-lag" viewBox="0 0 220 30" aria-hidden="true"></svg></article>
+        <article class="panel metric"><div class="metric-label">Hottest broker CPU &asymp;</div><div class="metric-value" id="metric-cpu">0<small>%</small></div><p id="metric-cpu-foot">Illustrative resource estimate</p><svg class="spark amber" id="spark-cpu" viewBox="0 0 220 30" aria-hidden="true"></svg></article>
+        <article class="panel metric"><div class="metric-label">Acknowledgement latency &asymp;</div><div class="metric-value" id="metric-latency">0 <small>ms</small></div><p id="metric-latency-foot">Includes batching and queueing</p><svg class="spark blue" id="spark-latency" viewBox="0 0 220 30" aria-hidden="true"></svg></article>
+      </section>
+      <section class="panel partition-panel" aria-label="Partition log inspector"><div class="partition-top"><div><div class="eyebrow">INSIDE THE LOG</div><h3 id="partition-title">Partition P0</h3><p id="partition-sub">Leader B1 / ISR 3 of 3</p></div><div class="log-records" id="log-records"></div></div><div class="offsets" id="offsets"></div><p class="log-note">Offsets are next positions. Reading does not remove records. Consumer progress is separate from replication.</p></section>
+      <div class="bottom-grid"><section class="panel learning-panel"><div class="eyebrow" id="lesson-eyebrow">THE LEARNING LOOP</div><h2 id="lesson-title">Make a change. Follow the consequence.</h2><p id="lesson-copy"></p><div id="objectives" class="objectives"></div><div id="hint-copy" class="hint" hidden></div><div class="guidance-actions"><button class="btn small ghost" id="locate-hint" hidden>Find this control</button><button class="btn small" id="apply-hint" hidden>Apply this step</button></div><div class="assistance-status" id="assistance-status" role="status" aria-live="polite" hidden></div><div class="lesson-footer"><span id="lesson-progress">Explore a healthy cluster</span><div class="lesson-buttons"><button class="btn small" id="hint" aria-expanded="false" aria-controls="hint-copy">Hint 1: inspect</button><button class="btn small primary" id="auto-solve" hidden>Autosolve</button></div></div></section>
+      <section class="panel timeline-panel"><div class="panel-head"><h2>Event timeline</h2><span class="eyebrow">CAUSE &rarr; EFFECT</span></div><div class="events" id="events" tabindex="0" aria-label="Simulation event history"></div></section></div>
+      <section class="panel replay-panel"><div><strong>Experiment timeline</strong><span id="journal-count">0 recorded commands</span></div><div class="replay-actions"><button class="btn small ghost" id="rewind">Rewind 5s</button><button class="btn small" id="replay">Replay from start</button><label for="scrubber" class="sr-only">Replay time</label><input type="range" id="scrubber" min="0" max="0" step="20" value="0"><span id="scrub-time">00:00</span></div></section>
+    </div>
+    <aside class="panel sidebar" aria-labelledby="control-heading"><div class="panel-head"><h2 id="control-heading">Control room</h2><span class="pill live">Live inputs</span></div><div class="controls">
+      <section class="control-section"><div class="section-title">Producer workload <span class="tag">SIM INPUT</span></div><div class="client-select"><label for="producer-select" class="sr-only">Producer</label><select id="producer-select"></select><button class="btn small ghost" id="add-producer" aria-label="Add producer">+</button></div>
+        <div class="control"><label for="rate">Offered message rate <output id="rate-output">720 /s</output></label><input id="rate" type="range" min="0" max="6000" step="20" value="720"><small>Workload input, not a Kafka configuration property.</small></div>
+        <div class="control"><label for="skew">Extra traffic share to P0 <output id="skew-output">0%</output></label><input id="skew" type="range" min="0" max="95" step="5" value="0"><small>A hot key concentrates work on one partition.</small></div>
+      </section>
+      <section class="control-section"><div class="section-title">Producer &amp; topic <span class="tag">KAFKA PROFILE</span></div>
+        <div class="control"><label for="linger"><code>linger.ms</code><output id="linger-output">20 ms</output></label><input id="linger" type="range" min="0" max="200" step="20" value="20"><small>Client recreation abstracted. Timing quantised to 20 ms.</small></div>
+        <div class="control row"><label for="batch"><code>batch.size</code></label><select id="batch"><option value="4096">4 KiB</option><option value="16384" selected>16 KiB</option><option value="32768">32 KiB</option><option value="65536">64 KiB</option><option value="131072">128 KiB</option></select></div>
+        <div class="control row"><label for="min-isr"><code>min.insync.replicas</code></label><select id="min-isr"></select></div><p class="config-note"><code>acks=all</code> is fixed. Every current ISR replica must acknowledge; minimum ISR is a separate gate.</p><p class="policy-warning" id="policy-warning" hidden>Lowering durability is not accepted as incident recovery.</p>
+      </section>
+      <section class="control-section"><div class="section-title">Consumer group <span class="tag">ORDINARY GROUP</span></div><div class="client-select"><label for="group-select" class="sr-only">Consumer group</label><select id="group-select"></select><button class="btn small ghost" id="add-group" aria-label="Add consumer group">+</button></div>
+        <div class="control"><label for="members">Members <output id="members-output">2</output></label><input id="members" type="range" min="0" max="12" step="1" value="2"><small id="assignment-note">At most one member per partition in this group.</small></div>
+        <div class="control"><label for="capacity">Processing capacity / member <output id="capacity-output">600 /s</output></label><input id="capacity" type="range" min="50" max="2000" step="50" value="600"><small>Application work, not broker capacity.</small></div>
+        <div class="control row"><label for="offset-reset"><code>auto.offset.reset</code></label><select id="offset-reset"><option value="latest">latest</option><option value="earliest">earliest</option></select></div><p class="config-note">Only for partitions without a stored position. Set earliest before expansion to read new partitions from offset 0.</p><div class="control row"><label for="auto-commit">Commit after processing</label><input id="auto-commit" type="checkbox" checked></div><p class="config-note">Safe application policy, every 1s. Not a simulation of Java poll-driven auto-commit.</p><div class="button-pair"><button class="btn small" id="commit">Commit now</button><button class="btn small ghost" id="restart-group">Restart group</button></div>
+      </section>
+      <section class="control-section"><div class="section-title">Replica movement <span class="tag">OPERATIONS</span></div><button class="btn small full" id="move">Plan a follower move</button><div id="migration" hidden><div class="control"><label for="throttle">Copy bandwidth <output id="throttle-output">4 MiB/s</output></label><input id="throttle" type="range" min="1" max="32" step="1" value="4"></div><div class="migration-box"><div><strong id="migration-status">Copying replica</strong><span id="migration-percent">0%</span></div><progress id="migration-progress" max="1" value="0"></progress><p id="migration-detail"></p><button class="btn small full" id="verify">Verify &amp; remove throttle</button></div></div></section>
+    </div></aside>
+  </div>
+  <footer><span><i class="key amber-bg"></i>Learning simulation. No Kafka connection. Resource values and timing are illustrative.</span><span>Space to pause &middot; Drag node headers to arrange &middot; Runs locally</span></footer>
+</main>
+<div class="toast" role="status" aria-live="polite" id="toast" hidden></div>
+<div class="sr-only" role="status" aria-live="polite" id="announcement"></div>
+<dialog id="dialog"><div class="dialog-head"><h2 id="dialog-title"></h2><button class="btn small ghost" id="dialog-close" aria-label="Close dialog">Close</button></div><div id="dialog-body"></div></dialog>
+<noscript>This application requires JavaScript to run the simulation in your browser.</noscript>
+<script type="module" src="./modules/apps/web/src/main.js"></script>
+</body>
+</html>

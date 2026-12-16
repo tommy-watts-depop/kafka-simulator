@@ -1,0 +1,139 @@
+# Local, disposable validation only. Never expose or reuse for production.
+name: kafka-flight-lab-validation
+x-node: &node
+  image: apache/kafka:4.1.2
+  entrypoint: [/bin/bash, /fixture/start-kafka.sh]
+  restart: "no"
+  mem_limit: 512m
+  pids_limit: 256
+  security_opt: [no-new-privileges:true]
+  cap_drop: [ALL]
+x-controller-health: &controller-health
+  test: [CMD, /bin/bash, -ec, "exec 3<>/dev/tcp/127.0.0.1/9093"]
+  interval: 10s
+  timeout: 5s
+  retries: 18
+  start_period: 25s
+x-broker-health: &broker-health
+  test: [CMD, /bin/bash, -ec, "KAFKA_HEAP_OPTS='-Xms32m -Xmx64m' /opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 >/dev/null 2>&1"]
+  interval: 15s
+  timeout: 10s
+  retries: 12
+  start_period: 35s
+services:
+  controller-1:
+    <<: *node
+    environment:
+      NODE_ID: "101"
+      NODE_ROLE: controller
+      KAFKA_HEAP_OPTS: -Xms128m -Xmx256m
+    volumes:
+      - ./start-kafka.sh:/fixture/start-kafka.sh:ro
+      - controller-1-data:/var/lib/kafka/data
+    healthcheck: *controller-health
+  controller-2:
+    <<: *node
+    environment:
+      NODE_ID: "102"
+      NODE_ROLE: controller
+      KAFKA_HEAP_OPTS: -Xms128m -Xmx256m
+    volumes:
+      - ./start-kafka.sh:/fixture/start-kafka.sh:ro
+      - controller-2-data:/var/lib/kafka/data
+    healthcheck: *controller-health
+  controller-3:
+    <<: *node
+    environment:
+      NODE_ID: "103"
+      NODE_ROLE: controller
+      KAFKA_HEAP_OPTS: -Xms128m -Xmx256m
+    volumes:
+      - ./start-kafka.sh:/fixture/start-kafka.sh:ro
+      - controller-3-data:/var/lib/kafka/data
+    healthcheck: *controller-health
+  broker-1:
+    <<: *node
+    environment:
+      NODE_ID: "1"
+      NODE_ROLE: broker
+      KAFKA_HEAP_OPTS: -Xms128m -Xmx256m
+    volumes:
+      - ./start-kafka.sh:/fixture/start-kafka.sh:ro
+      - broker-1-data:/var/lib/kafka/data
+    healthcheck: *broker-health
+    depends_on:
+      controller-1: {condition: service_healthy}
+      controller-2: {condition: service_healthy}
+      controller-3: {condition: service_healthy}
+  broker-2:
+    <<: *node
+    environment:
+      NODE_ID: "2"
+      NODE_ROLE: broker
+      KAFKA_HEAP_OPTS: -Xms128m -Xmx256m
+    volumes:
+      - ./start-kafka.sh:/fixture/start-kafka.sh:ro
+      - broker-2-data:/var/lib/kafka/data
+    healthcheck: *broker-health
+    depends_on:
+      controller-1: {condition: service_healthy}
+      controller-2: {condition: service_healthy}
+      controller-3: {condition: service_healthy}
+  broker-3:
+    <<: *node
+    environment:
+      NODE_ID: "3"
+      NODE_ROLE: broker
+      KAFKA_HEAP_OPTS: -Xms128m -Xmx256m
+    volumes:
+      - ./start-kafka.sh:/fixture/start-kafka.sh:ro
+      - broker-3-data:/var/lib/kafka/data
+    healthcheck: *broker-health
+    depends_on:
+      controller-1: {condition: service_healthy}
+      controller-2: {condition: service_healthy}
+      controller-3: {condition: service_healthy}
+  broker-4:
+    <<: *node
+    environment:
+      NODE_ID: "4"
+      NODE_ROLE: broker
+      KAFKA_HEAP_OPTS: -Xms128m -Xmx256m
+    volumes:
+      - ./start-kafka.sh:/fixture/start-kafka.sh:ro
+      - broker-4-data:/var/lib/kafka/data
+    healthcheck: *broker-health
+    depends_on:
+      controller-1: {condition: service_healthy}
+      controller-2: {condition: service_healthy}
+      controller-3: {condition: service_healthy}
+    profiles: [validation]
+  client-libs:
+    image: apache/kafka:4.1.2
+    profiles: [validation]
+    user: "0:0"
+    entrypoint: [/bin/sh, -ec]
+    command: ["cp -R /opt/kafka/libs/. /client-libs/ && chmod -R a+rX /client-libs"]
+    volumes: [client-libs:/client-libs]
+    network_mode: none
+  probe:
+    image: eclipse-temurin:21-jdk
+    profiles: [validation]
+    entrypoint: [java, --class-path, '/client-libs/*', /probe/ContractProbe.java]
+    environment:
+      BOOTSTRAP_SERVERS: broker-1:9092,broker-2:9092,broker-3:9092
+    volumes:
+      - client-libs:/client-libs:ro
+      - ../../tests/contracts/ContractProbe.java:/probe/ContractProbe.java:ro
+    mem_limit: 512m
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+volumes:
+  controller-1-data:
+  controller-2-data:
+  controller-3-data:
+  broker-1-data:
+  broker-2-data:
+  broker-3-data:
+  broker-4-data:
+  client-libs:

@@ -1,0 +1,6 @@
+{
+  "profile": "kafka-4.1.2-classic-elr0-v1",
+  "status": "not-run",
+  "checks": [],
+  "error": "docker info failed:\nspawnSync docker ENOENT\n\n"
+}

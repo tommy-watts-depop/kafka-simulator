@@ -1,0 +1,16 @@
+{
+  "purpose": "Reference measurement only; not production capacity or browser frame-rate evidence.",
+  "node": "v22.16.0",
+  "platform": "linux",
+  "arch": "x64",
+  "topology": {
+    "brokers": 6,
+    "partitions": 42,
+    "producers": 6,
+    "groups": 6
+  },
+  "simulatedMs": 60000,
+  "advanceMs": 135,
+  "replayMs": 90,
+  "savedRunBytes": 1501
+}

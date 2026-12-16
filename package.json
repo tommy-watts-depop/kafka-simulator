@@ -1,0 +1,31 @@
+{
+  "name": "kafka-flight-lab",
+  "version": "0.2.0",
+  "private": true,
+  "description": "A deterministic, visual Kafka learning simulator. No Kafka connection required.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.16.0 <25"
+  },
+  "packageManager": "npm@10.9.2",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/serve.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "node scripts/lint.mjs",
+    "test": "npm run build && node --test tests/unit/*.test.mjs",
+    "test:coverage": "npm run build && node --experimental-test-coverage --test tests/unit/*.test.mjs",
+    "test:e2e": "python3 -m unittest discover -s tests/e2e -v",
+    "test:kafka": "node tests/contracts/kafka-contract.mjs",
+    "kafka:up": "docker compose -f infra/kafka/compose.yaml up -d --wait",
+    "kafka:down": "docker compose -f infra/kafka/compose.yaml --profile validation down -v --remove-orphans",
+    "check": "npm run typecheck && npm run lint && npm test",
+    "release:archive": "node scripts/archive.mjs",
+    "benchmark": "npm run build && node scripts/benchmark.mjs"
+  },
+  "devDependencies": {
+    "typescript": "5.8.3"
+  },
+  "license": "UNLICENSED"
+}

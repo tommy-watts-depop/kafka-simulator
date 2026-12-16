@@ -1,0 +1,5 @@
+{
+  "transport": "in-memory assets + real classic worker",
+  "browser": "144.0.7559.96",
+  "indexeddb_reload_exercised": false
+}

@@ -1,0 +1,32 @@
+{
+  "release": "v0.1.0 engineering preview",
+  "source_ref": "v0.1.0",
+  "runtime": {
+    "node": "22.16.0",
+    "npm": "10.9.2",
+    "typescript": "5.8.3",
+    "playwright": "1.57.0",
+    "chromium": "144.0.7559.96"
+  },
+  "clean_cached_install": "passed: npm ci --offline --cache=/root/.npm --ignore-scripts --no-audit --no-fund",
+  "typecheck": "passed",
+  "repository_checks": "passed",
+  "static_build": "passed",
+  "node_tests": {
+    "passed": 78,
+    "failed": 0,
+    "skipped": 0
+  },
+  "browser_tests": {
+    "passed": 12,
+    "failed": 0,
+    "skipped": 1,
+    "transport": "in-memory actual source + real classic Blob Web Worker",
+    "skipped_journey": "IndexedDB save/reload/continue requires HTTP origin"
+  },
+  "native_http_module_worker_journey": "defined, not executed in restricted browser",
+  "live_kafka_contracts": "not run: docker executable unavailable",
+  "fixture_syntax": "Compose YAML parsed and shell syntax checked; not validated by Docker",
+  "ci": "workflow definitions only; no hosted runs",
+  "scope": "Selected Kafka-inspired semantics subset; timings and resources are illustrative; no full-conformance claim"
+}

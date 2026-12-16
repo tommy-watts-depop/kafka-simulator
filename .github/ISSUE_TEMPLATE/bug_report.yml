@@ -1,0 +1,25 @@
+name: Bug report
+description: A reproducible problem in the simulator or interface.
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Expected and actual behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps or exported experiment
+      description: Remove private names and other sensitive information from exports.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Version, operating system, and browser
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options: [Kafka model, UI or animation, Replay or saving, Exercise or explanation, Build or CI]

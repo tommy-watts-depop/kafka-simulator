@@ -1,0 +1,525 @@
+
+> kafka-flight-lab@0.1.0 test:coverage
+> npm run build && node --experimental-test-coverage --test tests/unit/*.test.mjs
+
+
+> kafka-flight-lab@0.1.0 build
+> node scripts/build.mjs
+
+Built static app and typed packages in dist/.
+TAP version 13
+# Subtest: baseline is healthy and records are not removed by consumption
+ok 1 - baseline is healthy and records are not removed by consumption
+  ---
+  duration_ms: 9.504203
+  type: 'test'
+  ...
+# Subtest: clock chunking cannot change results
+ok 2 - clock chunking cannot change results
+  ---
+  duration_ms: 31.502829
+  type: 'test'
+  ...
+# Subtest: follower loss removes ISR after detection, not at click time
+ok 3 - follower loss removes ISR after detection, not at click time
+  ---
+  duration_ms: 1.031877
+  type: 'test'
+  ...
+# Subtest: leader failover has explicit unavailability and an eligible replacement
+ok 4 - leader failover has explicit unavailability and an eligible replacement
+  ---
+  duration_ms: 4.161538
+  type: 'test'
+  ...
+# Subtest: RF3/minISR2 accepts writes after one failure and rejects after two
+ok 5 - RF3/minISR2 accepts writes after one failure and rejects after two
+  ---
+  duration_ms: 9.276128
+  type: 'test'
+  ...
+# Subtest: acks=all waits for all current ISR replicas, not only minimum ISR
+ok 6 - acks=all waits for all current ISR replicas, not only minimum ISR
+  ---
+  duration_ms: 0.795399
+  type: 'test'
+  ...
+# Subtest: restarted replicas catch up before being considered in sync
+ok 7 - restarted replicas catch up before being considered in sync
+  ---
+  duration_ms: 31.630452
+  type: 'test'
+  ...
+# Subtest: all brokers down can recover using retained in-sync recovery candidates
+ok 8 - all brokers down can recover using retained in-sync recovery candidates
+  ---
+  duration_ms: 12.938202
+  type: 'test'
+  ...
+# Subtest: adding a broker never silently reassigns existing replicas
+ok 9 - adding a broker never silently reassigns existing replicas
+  ---
+  duration_ms: 4.914936
+  type: 'test'
+  ...
+# Subtest: one follower moves, its source stays until catch-up, throttle needs explicit cleanup
+ok 10 - one follower moves, its source stays until catch-up, throttle needs explicit cleanup
+  ---
+  duration_ms: 42.430986
+  type: 'test'
+  ...
+# Subtest: reassignment stops progressing while its destination is down and resumes later
+ok 11 - reassignment stops progressing while its destination is down and resumes later
+  ---
+  duration_ms: 41.836568
+  type: 'test'
+  ...
+# Subtest: fetch, process and commit are distinct states
+ok 12 - fetch, process and commit are distinct states
+  ---
+  duration_ms: 2.333891
+  type: 'test'
+  ...
+# Subtest: restarting from committed offsets causes measurable duplicate processing
+ok 13 - restarting from committed offsets causes measurable duplicate processing
+  ---
+  duration_ms: 5.281915
+  type: 'test'
+  ...
+# Subtest: committing processed work before restart avoids duplicate application work
+ok 14 - committing processed work before restart avoids duplicate application work
+  ---
+  duration_ms: 5.504493
+  type: 'test'
+  ...
+# Subtest: extra consumers beyond partition count remain idle
+ok 15 - extra consumers beyond partition count remain idle
+  ---
+  duration_ms: 2.124273
+  type: 'test'
+  ...
+# Subtest: zero consumer members accumulates lag without stopping production
+ok 16 - zero consumer members accumulates lag without stopping production
+  ---
+  duration_ms: 3.920413
+  type: 'test'
+  ...
+# Subtest: new topics, producers and independent consumer groups can be added
+ok 17 - new topics, producers and independent consumer groups can be added
+  ---
+  duration_ms: 15.045231
+  type: 'test'
+  ...
+# Subtest: larger actual batches can reduce estimated work under the same workload
+ok 18 - larger actual batches can reduce estimated work under the same workload
+  ---
+  duration_ms: 15.533707
+  type: 'test'
+  ...
+# Subtest: CPU scenario recovers at the original offered load
+ok 19 - CPU scenario recovers at the original offered load
+  ---
+  duration_ms: 55.454809
+  type: 'test'
+  ...
+# Subtest: turning off traffic cannot pass the CPU exercise
+ok 20 - turning off traffic cannot pass the CPU exercise
+  ---
+  duration_ms: 7.335764
+  type: 'test'
+  ...
+# Subtest: weakening minimum ISR cannot pass the outage exercise
+ok 21 - weakening minimum ISR cannot pass the outage exercise
+  ---
+  duration_ms: 19.559536
+  type: 'test'
+  ...
+# Subtest: consumer lag exercise recovers with sufficient application capacity
+ok 22 - consumer lag exercise recovers with sufficient application capacity
+  ---
+  duration_ms: 24.46961
+  type: 'test'
+  ...
+# Subtest: run limit cannot be exceeded
+ok 23 - run limit cannot be exceeded
+  ---
+  duration_ms: 0.716453
+  type: 'test'
+  ...
+# Subtest: deterministic generated failure/recovery sequences preserve invariants
+ok 24 - deterministic generated failure/recovery sequences preserve invariants
+  ---
+  duration_ms: 208.457647
+  type: 'test'
+  ...
+# Subtest: Kafka 4.1 strict minimum ISR freezes the readable boundary below minimum ISR
+ok 25 - Kafka 4.1 strict minimum ISR freezes the readable boundary below minimum ISR
+  ---
+  duration_ms: 0.643306
+  type: 'test'
+  ...
+# Subtest: preview serves the app with security headers and module MIME types
+ok 26 - preview serves the app with security headers and module MIME types
+  ---
+  duration_ms: 112.00585
+  type: 'test'
+  ...
+# Subtest: preview refuses writes and traversal and does not expose the repository
+ok 27 - preview refuses writes and traversal and does not expose the repository
+  ---
+  duration_ms: 3.744706
+  type: 'test'
+  ...
+# Subtest: HEAD returns metadata without a response body
+ok 28 - HEAD returns metadata without a response body
+  ---
+  duration_ms: 2.840887
+  type: 'test'
+  ...
+# Subtest: invalid command 1 is rejected atomically
+ok 29 - invalid command 1 is rejected atomically
+  ---
+  duration_ms: 2.887244
+  type: 'test'
+  ...
+# Subtest: invalid command 2 is rejected atomically
+ok 30 - invalid command 2 is rejected atomically
+  ---
+  duration_ms: 0.370334
+  type: 'test'
+  ...
+# Subtest: invalid command 3 is rejected atomically
+ok 31 - invalid command 3 is rejected atomically
+  ---
+  duration_ms: 0.2922
+  type: 'test'
+  ...
+# Subtest: invalid command 4 is rejected atomically
+ok 32 - invalid command 4 is rejected atomically
+  ---
+  duration_ms: 0.871361
+  type: 'test'
+  ...
+# Subtest: invalid command 5 is rejected atomically
+ok 33 - invalid command 5 is rejected atomically
+  ---
+  duration_ms: 0.372868
+  type: 'test'
+  ...
+# Subtest: invalid command 6 is rejected atomically
+ok 34 - invalid command 6 is rejected atomically
+  ---
+  duration_ms: 0.334983
+  type: 'test'
+  ...
+# Subtest: invalid command 7 is rejected atomically
+ok 35 - invalid command 7 is rejected atomically
+  ---
+  duration_ms: 0.380219
+  type: 'test'
+  ...
+# Subtest: invalid command 8 is rejected atomically
+ok 36 - invalid command 8 is rejected atomically
+  ---
+  duration_ms: 0.235286
+  type: 'test'
+  ...
+# Subtest: invalid command 9 is rejected atomically
+ok 37 - invalid command 9 is rejected atomically
+  ---
+  duration_ms: 0.368001
+  type: 'test'
+  ...
+# Subtest: invalid command 10 is rejected atomically
+ok 38 - invalid command 10 is rejected atomically
+  ---
+  duration_ms: 0.281153
+  type: 'test'
+  ...
+# Subtest: invalid command 11 is rejected atomically
+ok 39 - invalid command 11 is rejected atomically
+  ---
+  duration_ms: 0.227464
+  type: 'test'
+  ...
+# Subtest: invalid command 12 is rejected atomically
+ok 40 - invalid command 12 is rejected atomically
+  ---
+  duration_ms: 0.241025
+  type: 'test'
+  ...
+# Subtest: invalid command 13 is rejected atomically
+ok 41 - invalid command 13 is rejected atomically
+  ---
+  duration_ms: 0.214455
+  type: 'test'
+  ...
+# Subtest: invalid command 14 is rejected atomically
+ok 42 - invalid command 14 is rejected atomically
+  ---
+  duration_ms: 0.28559
+  type: 'test'
+  ...
+# Subtest: invalid command 15 is rejected atomically
+ok 43 - invalid command 15 is rejected atomically
+  ---
+  duration_ms: 0.279211
+  type: 'test'
+  ...
+# Subtest: invalid command 16 is rejected atomically
+ok 44 - invalid command 16 is rejected atomically
+  ---
+  duration_ms: 0.264739
+  type: 'test'
+  ...
+# Subtest: invalid command 17 is rejected atomically
+ok 45 - invalid command 17 is rejected atomically
+  ---
+  duration_ms: 0.311458
+  type: 'test'
+  ...
+# Subtest: invalid command 18 is rejected atomically
+ok 46 - invalid command 18 is rejected atomically
+  ---
+  duration_ms: 0.314492
+  type: 'test'
+  ...
+# Subtest: invalid command 19 is rejected atomically
+ok 47 - invalid command 19 is rejected atomically
+  ---
+  duration_ms: 0.274684
+  type: 'test'
+  ...
+# Subtest: invalid command 20 is rejected atomically
+ok 48 - invalid command 20 is rejected atomically
+  ---
+  duration_ms: 0.268855
+  type: 'test'
+  ...
+# Subtest: invalid command 21 is rejected atomically
+ok 49 - invalid command 21 is rejected atomically
+  ---
+  duration_ms: 0.249296
+  type: 'test'
+  ...
+# Subtest: invalid command 22 is rejected atomically
+ok 50 - invalid command 22 is rejected atomically
+  ---
+  duration_ms: 0.29231
+  type: 'test'
+  ...
+# Subtest: invalid command 23 is rejected atomically
+ok 51 - invalid command 23 is rejected atomically
+  ---
+  duration_ms: 0.285409
+  type: 'test'
+  ...
+# Subtest: invalid command 24 is rejected atomically
+ok 52 - invalid command 24 is rejected atomically
+  ---
+  duration_ms: 0.274644
+  type: 'test'
+  ...
+# Subtest: invalid command 25 is rejected atomically
+ok 53 - invalid command 25 is rejected atomically
+  ---
+  duration_ms: 0.298239
+  type: 'test'
+  ...
+# Subtest: broker quota is enforced
+ok 54 - broker quota is enforced
+  ---
+  duration_ms: 0.3607
+  type: 'test'
+  ...
+# Subtest: invalid commands do not enter the journal
+ok 55 - invalid commands do not enter the journal
+  ---
+  duration_ms: 0.236628
+  type: 'test'
+  ...
+# Subtest: export, import and replay exactly reconstruct the entire engine state
+ok 56 - export, import and replay exactly reconstruct the entire engine state
+  ---
+  duration_ms: 28.844638
+  type: 'test'
+  ...
+# Subtest: all scenario recipes replay exactly
+ok 57 - all scenario recipes replay exactly
+  ---
+  duration_ms: 48.370144
+  type: 'test'
+  ...
+# Subtest: equal-timestamp commands preserve insertion order
+ok 58 - equal-timestamp commands preserve insertion order
+  ---
+  duration_ms: 0.481397
+  type: 'test'
+  ...
+# Subtest: rewind plus edit branches without future actions
+ok 59 - rewind plus edit branches without future actions
+  ---
+  duration_ms: 4.342374
+  type: 'test'
+  ...
+# Subtest: saved run rejects schema
+ok 60 - saved run rejects schema
+  ---
+  duration_ms: 0.206073
+  type: 'test'
+  ...
+# Subtest: saved run rejects engine version
+ok 61 - saved run rejects engine version
+  ---
+  duration_ms: 0.122139
+  type: 'test'
+  ...
+# Subtest: saved run rejects profile
+ok 62 - saved run rejects profile
+  ---
+  duration_ms: 0.10187
+  type: 'test'
+  ...
+# Subtest: saved run rejects negative duration
+ok 63 - saved run rejects negative duration
+  ---
+  duration_ms: 0.143621
+  type: 'test'
+  ...
+# Subtest: saved run rejects unaligned time
+ok 64 - saved run rejects unaligned time
+  ---
+  duration_ms: 0.096562
+  type: 'test'
+  ...
+# Subtest: saved run rejects excess duration
+ok 65 - saved run rejects excess duration
+  ---
+  duration_ms: 0.087809
+  type: 'test'
+  ...
+# Subtest: saved run rejects unknown field
+ok 66 - saved run rejects unknown field
+  ---
+  duration_ms: 0.092757
+  type: 'test'
+  ...
+# Subtest: saved run rejects invalid layout
+ok 67 - saved run rejects invalid layout
+  ---
+  duration_ms: 0.171542
+  type: 'test'
+  ...
+# Subtest: saved run rejects future command
+ok 68 - saved run rejects future command
+  ---
+  duration_ms: 0.132856
+  type: 'test'
+  ...
+# Subtest: saved run rejects invalid command
+ok 69 - saved run rejects invalid command
+  ---
+  duration_ms: 0.154417
+  type: 'test'
+  ...
+# Subtest: oversized and malformed imports are rejected
+ok 70 - oversized and malformed imports are rejected
+  ---
+  duration_ms: 1.18337
+  type: 'test'
+  ...
+# Subtest: out-of-order journal is rejected
+ok 71 - out-of-order journal is rejected
+  ---
+  duration_ms: 0.171021
+  type: 'test'
+  ...
+# Subtest: worker advances virtual time only while playing; step advances exactly one second
+ok 72 - worker advances virtual time only while playing; step advances exactly one second
+  ---
+  duration_ms: 28.046873
+  type: 'test'
+  ...
+# Subtest: worker replays timestamped edits to exactly the original state and journal
+ok 73 - worker replays timestamped edits to exactly the original state and journal
+  ---
+  duration_ms: 25.718219
+  type: 'test'
+  ...
+# Subtest: imported saved run can continue instead of being trapped at a replay boundary
+ok 74 - imported saved run can continue instead of being trapped at a replay boundary
+  ---
+  duration_ms: 11.344258
+  type: 'test'
+  ...
+# Subtest: invalid import is atomic and preserves the active run
+ok 75 - invalid import is atomic and preserves the active run
+  ---
+  duration_ms: 5.024146
+  type: 'test'
+  ...
+# Subtest: invalid replay edit retains future history; valid edit branches
+ok 76 - invalid replay edit retains future history; valid edit branches
+  ---
+  duration_ms: 10.93747
+  type: 'test'
+  ...
+# Subtest: restarting replay after a seek retains the full original recording
+ok 77 - restarting replay after a seek retains the full original recording
+  ---
+  duration_ms: 10.102201
+  type: 'test'
+  ...
+# Subtest: invalid speed and seek cannot corrupt a worker session
+ok 78 - invalid speed and seek cannot corrupt a worker session
+  ---
+  duration_ms: 4.046399
+  type: 'test'
+  ...
+1..78
+# tests 78
+# suites 0
+# pass 78
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1620.024197
+# start of coverage report
+# -------------------------------------------------------------------------------
+# file                     | line % | branch % | funcs % | uncovered lines
+# -------------------------------------------------------------------------------
+# dist                     |        |          |         | 
+#  modules                 |        |          |         | 
+#   packages               |        |          |         | 
+#    scenarios             |        |          |         | 
+#     src                  |        |          |         | 
+#      index.js            | 100.00 |    95.65 |  100.00 | 
+#    session               |        |          |         | 
+#     src                  |        |          |         | 
+#      index.js            | 100.00 |    80.00 |  100.00 | 
+#    simulator             |        |          |         | 
+#     src                  |        |          |         | 
+#      commands.js         |  96.90 |    94.29 |  100.00 | 116-119
+#      engine.js           |  96.84 |    95.65 |   94.74 | 97-99 172-174 312-315
+#      events.js           | 100.00 |   100.00 |  100.00 | 
+#      index.js            | 100.00 |   100.00 |  100.00 | 
+#      invariants.js       | 100.00 |    93.75 |  100.00 | 
+#      profile.js          | 100.00 |   100.00 |  100.00 | 
+#      selectors.js        | 100.00 |    87.50 |  100.00 | 
+#      state.js            | 100.00 |   100.00 |  100.00 | 
+#      types.js            | 100.00 |   100.00 |  100.00 | 
+#      validation.js       |  97.79 |    92.11 |  100.00 | 131-133
+# scripts                  |        |          |         | 
+#  serve.mjs               | 100.00 |    77.27 |   80.00 | 
+#  test-bundle.mjs         | 100.00 |   100.00 |  100.00 | 
+# tests                    |        |          |         | 
+#  unit                    |        |          |         | 
+#   engine.test.mjs        | 100.00 |   100.00 |  100.00 | 
+#   server.test.mjs        | 100.00 |   100.00 |   87.50 | 
+#   validation.test.mjs    | 100.00 |   100.00 |  100.00 | 
+#   worker.test.mjs        | 100.00 |   100.00 |  100.00 | 
+# -------------------------------------------------------------------------------
+# all files                |  98.66 |    93.94 |   98.19 | 
+# -------------------------------------------------------------------------------
+# end of coverage report
