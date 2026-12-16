@@ -1,3 +1,5 @@
+import { installLearning } from './learning.js';
+import type { LearningUi } from './learning.js';
 import { nextGuidance } from '../../../packages/scenarios/src/guidance.js';
 import type { Command } from '../../../packages/simulator/src/index.js';
 import { PROFILE, LIMITS, validateCommand, planPartitionIncrease } from '../../../packages/simulator/src/index.js';
@@ -14,6 +16,7 @@ import { storeRun, readRun } from './storage.js';
 const worker = new Worker(new URL('./simulation.worker.js', import.meta.url), { type: 'module', name: 'kafka-simulation' });
 const selection: Selection = { topicId: 'orders.events', brokerId: 'b1', partitionId: 'orders.events:0', producerId: 'checkout-service', groupId: 'analytics', layout: {} };
 let view: ViewState | null = null;
+let learning: LearningUi | undefined;
 let showHint = 0;
 let toastTimer = 0;
 let requestId = 0;
@@ -22,7 +25,7 @@ let autosaveBusy = false;
 let storageDisabled = false;
 const pending = new Map<number, { resolve: (run: SavedRun) => void; reject: (error: Error) => void; timer: number }>();
 const send = (request: Request): void => worker.postMessage(request);
-const refresh = (): void => { if (view) render(view, selection, showHint); };
+const refresh = (): void => { if (view) { render(view, selection, showHint); learning?.update(view, selection); } };
 function notify(message: string, error = false): void {
   const toast = el('toast'); toast.textContent = message; toast.classList.toggle('error', error); toast.hidden = false;
   window.clearTimeout(toastTimer); toastTimer = window.setTimeout(() => { toast.hidden = true; }, error ? 9000 : 4500);
@@ -110,7 +113,7 @@ function selectExercise(): void {
 el('locate-hint').onclick = () => {
   if (!view) return;
   const guidance = nextGuidance(view.state, view.scenarioId);
-  if (guidance.control) { selectExercise(); const target = el(guidance.control); target.scrollIntoView({ block: 'center', behavior: 'instant' }); target.focus(); }
+  if (guidance.control) { selectExercise(); learning?.revealControl(guidance.control); const target = el(guidance.control); target.scrollIntoView({ block: 'center', behavior: 'instant' }); target.focus(); }
 };
 el('apply-hint').onclick = () => { selectExercise(); send({ kind: 'assist-step' }); };
 el('auto-solve').onclick = () => {
@@ -220,6 +223,7 @@ el('import-file').onchange = () => {
   }).catch(error => notify(error instanceof Error ? error.message : 'Invalid file.', true)).finally(() => { input.value = ''; });
 };
 el('about').onclick = () => dialog('Model & limitations', `<h3>A simulator, not a production console</h3><p>No cluster credentials, backend, telemetry or Kafka connection. Everything runs in your browser; saved runs use browser storage or exported JSON.</p><h3>Versioned behaviour profile</h3><p><strong>Kafka ${PROFILE.brokerVersion}</strong> semantics subset, metadata ${PROFILE.metadataVersion}, ELR disabled, ordinary classic consumer groups, acks=all, unclean election disabled. Controllers remain healthy. The Docker conformance fixture is separate from the app.</p><h3>Explicitly simplified</h3><p>20 ms virtual steps, fixed-size 1 KiB records, deterministic round-robin assignment, fixed detection and election delays, no automatic producer retries, no transactions, retention, security, quotas or disk failures. Reassignment moves one follower at a time. CPU, timing and throughput are teaching estimates, never sizing guidance.</p><p>Batch settings take effect through an abstracted client-recreation boundary. Safe periodic commits happen after processing; Java poll-driven auto-commit and coordinator availability are not reproduced. The seed is saved; this profile uses no randomness. Partition expansion preserves old logs and offsets. Producer metadata discovery is 400 simulated ms; group discovery is 600 ms followed by 600 ms assignment delay. These are teaching timings, not Kafka defaults. New partition offsets follow earliest/latest only when no position exists. Aggregated traffic does not implement individual key hashing.</p><h3>Guided solutions</h3><p>Progressive hints adapt to state. Autosolve is a bounded recipe for the four stock exercises, using normal validated commands. It does not lower workload or durability, force metrics, or bypass verification. Manual edits stop automatic changes. Runs are labelled assisted and all changes are replayable. Unsupported custom topologies fail closed.</p><h3>Replay and limits</h3><p>Six brokers, four topics, 12 partitions per topic / 48 total, six producers and six groups. Runs last at most 15 simulated minutes and accept 2,000 edits. Exact replay requires the same engine and scenario version. The canvas layout is independent of simulation state.</p><h3>Controls and accessibility</h3><p>Space pauses outside controls. Step advances one simulated second. Select a node header and use Alt + arrow keys to move it. Reduced-motion preferences disable animated traffic. Background tabs pause automatically.</p><h3>References</h3><p><a href="https://kafka.apache.org/41/configuration/topic-configs/" target="_blank" rel="noopener noreferrer">Topic configuration</a> &middot; <a href="https://kafka.apache.org/41/configuration/producer-configs/" target="_blank" rel="noopener noreferrer">Producer configuration</a> &middot; <a href="https://kafka.apache.org/41/operations/basic-kafka-operations/" target="_blank" rel="noopener noreferrer">Operational procedures</a></p>`);
+learning = installLearning({ pause: () => send({ kind: 'play', playing: false }), notify, about: () => el('about').click() });
 installCanvasInteractions(selection, (kind, id, owner) => {
   if (kind === 'broker') selection.brokerId = id;
   else if (kind === 'partition') { selection.partitionId = id; if (owner) selection.brokerId = owner; }
@@ -228,7 +232,7 @@ installCanvasInteractions(selection, (kind, id, owner) => {
   refresh();
 }, refresh);
 document.addEventListener('keydown', event => {
-  if (event.code !== 'Space' || (event.target as Element).closest('button,input,select,textarea,[role="button"],[contenteditable="true"]') || el<HTMLDialogElement>('dialog').open) return;
+  if (event.code !== 'Space' || (event.target as Element).closest('button,input,select,textarea,[role="button"],[contenteditable="true"]') || el<HTMLDialogElement>('dialog').open || el<HTMLDialogElement>('help-dialog').open || !el('knowledge-page').hidden) return;
   event.preventDefault(); if (view) send({ kind: 'play', playing: !view.playing });
 });
 document.addEventListener('visibilitychange', () => { if (document.hidden) send({ kind: 'play', playing: false }); });

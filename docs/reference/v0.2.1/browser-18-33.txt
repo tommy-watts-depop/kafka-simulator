@@ -1,0 +1,22 @@
+Built in-memory browser-test transport (not a shipping artifact).
+test_18_autosolve_stop_and_manual_override (tests.e2e.test_app.BrowserJourneys.test_18_autosolve_stop_and_manual_override) ... ok
+test_19_expansion_dialog_mobile_keyboard_and_limits (tests.e2e.test_app.BrowserJourneys.test_19_expansion_dialog_mobile_keyboard_and_limits) ... ok
+test_20_expansion_export_import_replay (tests.e2e.test_app.BrowserJourneys.test_20_expansion_export_import_replay) ... ok
+test_21_learning_help_explains_defaults_and_keeps_run_unchanged (tests.e2e.test_app.BrowserJourneys.test_21_learning_help_explains_defaults_and_keeps_run_unchanged) ... ok
+test_22_searchable_reference_navigation_preserves_experiment (tests.e2e.test_app.BrowserJourneys.test_22_searchable_reference_navigation_preserves_experiment) ... ok
+test_23_interactive_legend_is_keyboard_operable_and_does_not_change_engine (tests.e2e.test_app.BrowserJourneys.test_23_interactive_legend_is_keyboard_operable_and_does_not_change_engine) ... ok
+test_24_added_broker_has_context_and_an_action_explanation (tests.e2e.test_app.BrowserJourneys.test_24_added_broker_has_context_and_an_action_explanation) ... ok
+test_25_metric_explanation_distinguishes_processing_from_commits (tests.e2e.test_app.BrowserJourneys.test_25_metric_explanation_distinguishes_processing_from_commits) ... ok
+test_26_interactive_examples_are_isolated_from_the_running_experiment (tests.e2e.test_app.BrowserJourneys.test_26_interactive_examples_are_isolated_from_the_running_experiment) ... ok
+test_27_eight_step_tour_requires_predictions_and_observed_actions (tests.e2e.test_app.BrowserJourneys.test_27_eight_step_tour_requires_predictions_and_observed_actions) ... ok
+test_28_beginner_mode_reveals_hidden_controls_when_help_locates_them (tests.e2e.test_app.BrowserJourneys.test_28_beginner_mode_reveals_hidden_controls_when_help_locates_them) ... ok
+test_29_search_handles_markup_and_empty_results_as_text (tests.e2e.test_app.BrowserJourneys.test_29_search_handles_markup_and_empty_results_as_text) ... ok
+test_30_learning_views_fit_mobile_and_reduced_motion (tests.e2e.test_app.BrowserJourneys.test_30_learning_views_fit_mobile_and_reduced_motion) ... ok
+test_31_autosolve_actions_are_explained_without_silent_recovery (tests.e2e.test_app.BrowserJourneys.test_31_autosolve_actions_are_explained_without_silent_recovery) ... ok
+test_32_learning_preferences_reload_and_reference_deep_link (tests.e2e.test_app.BrowserJourneys.test_32_learning_preferences_reload_and_reference_deep_link) ... skipped 'Learning preference persistence and browser history need a real HTTP origin.'
+test_33_learning_dialog_is_keyboard_dismissible_without_toggling_play (tests.e2e.test_app.BrowserJourneys.test_33_learning_dialog_is_keyboard_dismissible_without_toggling_play) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 21.213s
+
+OK (skipped=1)

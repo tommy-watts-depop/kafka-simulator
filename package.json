@@ -1,6 +1,6 @@
 {
   "name": "kafka-flight-lab",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "description": "A deterministic, visual Kafka learning simulator. No Kafka connection required.",
   "type": "module",

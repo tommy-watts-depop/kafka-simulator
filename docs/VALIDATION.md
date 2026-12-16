@@ -1,5 +1,43 @@
 # Validation and evidence
 
+## v0.2.1 learning-experience evidence
+
+Executed on 16 December 2026: strict TypeScript, source hygiene checks, static build,
+and **139 passing Node tests** (114 existing plus 25 knowledge/learning checks).
+The engine, session, scenario and worker code were not changed by this release.
+Engine 0.2.0 / schema 2 and all v0.2 run compatibility constraints are preserved.
+
+Browser journeys were executed against the actual application code with the real
+worker, using the restricted in-memory transport described below: **31 passed,
+2 explicitly skipped**, across split execution. Tests 01-16 completed before the
+combined command hit the execution time limit during 17; test 17 (all four stock
+Autosolve cases) then passed independently, and tests 18-33 passed in a final split
+run. A transient early-export assertion in test 20 was corrected to wait for the
+worker's replay-start acknowledgement before waiting for completion; final replay
+round trips pass. No simulator result was changed to satisfy the assertion.
+
+The new journeys cover help/defaults, search and empty results, keyboard legend,
+empty-broker explanations, processing-versus-commit evidence, isolated examples,
+all eight guided lessons, beginner-mode reveal/focus, markup-safe search, mobile
+layout, reduced motion, Autosolve explanations and dialog keyboard behaviour.
+Screenshots were visually inspected and clean reference captures are supplied.
+
+**Still not verified here:** native HTTP/ES-module worker loading, IndexedDB reload,
+learning-preference reload/deep links on a normal origin, live Kafka contracts,
+hosted CI, a formal accessibility audit, and independent Kafka practitioner review.
+The two skipped browser tests are 13 (experiment storage/reload) and 32 (learning
+preferences/reload/deep links). The HTTP attempt returned
+`net::ERR_BLOCKED_BY_ADMINISTRATOR`; no browser policy was bypassed.
+
+The environment provides Node 22.16.0, npm 10.9.2 and TypeScript 5.8.3. Registry
+access was unavailable (`EAI_AGAIN`), so the existing compiler installation was
+reused locally; a fresh network `npm ci` was not validated in this environment.
+No dependencies were added or compiler versions changed. A developer installation
+and the supplied normal-HTTP CI suite remain release gates.
+
+Reference material and output excerpts are under `docs/reference/v0.2.1/`.
+See LEARNING-EXPERIENCE.md for the delivered scope and explicitly deferred features.
+
 ## v0.2.0 update evidence
 
 Executed in the current environment: strict TypeScript, repository source checks,

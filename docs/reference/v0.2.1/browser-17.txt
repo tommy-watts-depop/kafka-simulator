@@ -1,0 +1,7 @@
+Built in-memory browser-test transport (not a shipping artifact).
+test_17_autosolve_each_stock_exercise_uses_normal_recovery (tests.e2e.test_app.BrowserJourneys.test_17_autosolve_each_stock_exercise_uses_normal_recovery) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 10.330s
+
+OK

@@ -6,12 +6,12 @@ A local-first, animated Kafka learning laboratory. This repository turns the ori
 single-file visual demo into an independently testable simulation engine, modular
 web application, versioned experiments, and an engineering workflow.
 
-**Status: v0.2.0 engineering preview, not a production service or certified Kafka emulator.**
+**Status: v0.2.1 learning-experience preview, not a production service or certified Kafka emulator.**
 There is no Kafka connection in the learner application. Resource usage, timings, and
 latency are illustrative. Read [model boundaries](docs/BEHAVIOR-CONTRACT.md) before
 using it to teach operational guarantees.
 
-![Kafka Flight Lab desktop](docs/reference/app-desktop.png)
+![Kafka Flight Lab learning view](docs/reference/v0.2.1/learning-overview.png)
 
 ## Run locally
 
@@ -19,11 +19,10 @@ Use a patched Node.js 22 release and npm. `.nvmrc` selects the 22.x line.
 The baseline was executed with Node 22.16.0 and npm 10.9.2.
 
 ```bash
-# From a Git bundle supplied with this release:
-git clone /path/to/kafka-flight-lab-v0.2.0.bundle kafka-flight-lab
+# Extract the source ZIP, then enter its kafka-flight-lab directory.
+# For an existing repository, copy/update the release files without replacing .git.
 cd kafka-flight-lab
 
-# Or extract the source ZIP, then enter its kafka-flight-lab directory.
 # With nvm installed, select the supported Node line before installing dependencies:
 nvm install
 nvm use
@@ -44,6 +43,28 @@ npm run preview
 The deployable application is `dist/`. Serve it over HTTP(S), not `file://`:
 ES modules and the module worker need a normal origin. No database, Docker, API key,
 backend, or cloud account is required for the application.
+
+## New in v0.2.1: understand what you are seeing
+
+Start in **Beginner** view for the live **What am I looking at?** explanation.
+Use the interactive **Highlight** legend to isolate flows and **?** beside each
+setting or metric to read its meaning, trade-offs and current value. Help pauses the
+run for reading; press Play to resume.
+
+**Knowledge Centre** contains 26 searchable, source-linked guides and isolated
+batching/ISR examples. **Guided introduction** supplies eight prediction-and-action
+lessons on the actual simulator. The **Your change, explained** panel describes
+recorded changes, including Autosolve actions, without claiming predicted benefits
+have already occurred. Engineering view keeps detailed controls visible.
+
+**Compatibility:** only application/knowledge code changed. The engine remains
+0.2.0 and saved-run schema remains 2, so v0.2 experiments and checkpoints still work.
+No new runtime dependencies, Kafka backend or live-cluster connection were added.
+Per-record tracing remains a separate, explicitly deferred feature.
+
+See [the learning experience guide](docs/LEARNING-EXPERIENCE.md) and
+[validation evidence](docs/VALIDATION.md). Node 22 is still selected by `.nvmrc`;
+Node 26 remains outside the supported/tested range.
 
 ## New in v0.2: partitions and assisted recovery
 

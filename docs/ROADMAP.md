@@ -1,10 +1,19 @@
 # Engineering backlog
 
+## Delivered - v0.2.1 learning experience
+
+- [x] Live orientation panel, interactive legend and contextual help for all controls.
+- [x] Searchable shared reference, metric evidence and isolated configuration examples.
+- [x] Recorded-action explanations, including Autosolve, plus eight guided lessons.
+- [x] Beginner/Engineering presentation modes without changing the engine or replay.
+- [ ] Per-record lifecycle tracing: needs real event provenance, not animated guesses.
+- [ ] Independent Kafka content review and observed beginner usability sessions.
+
 ## P0 - Close the validation gap
 
 1. Run normal HTTP/module-worker browser tests, including IndexedDB/reload, on a
-   networked developer machine and CI. Acceptance: all 13 journeys pass with transport
-   evidence, screenshots, no uncaught errors, and the exact release commit recorded.
+   networked developer machine and CI. Acceptance: all 33 journeys pass with transport
+   evidence, screenshots, no uncaught errors, and the exact release commit recorded. Include learning preference reload/deep links.
 2. Execute the Docker contracts and fix any container/client API assumptions.
    Acceptance: observed profile and all six outcome groups pass; cleanup is verified;
    logs retained. This is an explicit unverified dependency of the teaching release.
@@ -42,7 +51,9 @@
   distinction. Add tests for reset/recreation semantics before adding more controls.
 - Improve causal visibility of producer buffering versus replication lag versus
   consumer processing/commit lag. Introduce explicit sampled-record inspection only
-  when its state can remain correct under failures and replay.
+  when its state can remain correct under failures and replay. Production, replication,
+  acknowledgement, processing and commit events need attributable per-record evidence;
+  the v0.2.1 UI deliberately does not fabricate that trace.
 - Add reviewed fixtures for interrupted reassignment and group restart/commit outcomes.
   Never calibrate pedagogical CPU constants from one test container's utilisation.
 

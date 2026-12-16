@@ -60,8 +60,8 @@ was acknowledged; the inspector and event timeline are authoritative.
 
 SVG node positions survive normal metric updates. Pointer drag and Alt+arrow
 movement change layout only. Topic selection changes visibility, not cluster state.
-Additive topology editing is implemented; deletion and online partition-count or
-replication-factor changes are not yet supported.
+Additive topology editing and partition-count increases are implemented. Deletion,
+partition-count decreases and general replication-factor changes are not supported.
 
 The native SVG renderer is deliberately replaceable. A future React Flow renderer
 must consume the same view and send the same commands; engine or replay code should
@@ -128,3 +128,18 @@ The worker owns scheduling, stopping and manual override. The guide is not part 
 the engine state and cannot bypass exercise assessment. Recorded assisted commands
 are replayable without executing the policy again. Run schema 2 includes the assisted
 marker and engine 0.2.0; older recordings are explicitly rejected, not silently migrated.
+
+## Read-only learning layer (v0.2.1)
+
+`packages/knowledge` consumes types, state and recorded events. Its catalog is
+shared by inline help, metrics, the Knowledge Centre and lessons. Its functions are
+pure and tested not to mutate the engine. The isolated example functions do not
+predict the running cluster or send commands. No LLM or network is involved.
+
+`apps/web/src/learning.ts` presents the explanations, native modal help, hash-routed
+reference page, interactive legend and guided introduction. It stores optional
+learning preferences separately from saved experiments and pauses the worker for
+reference reading. The existing renderer and worker command interface are retained.
+
+See LEARNING-EXPERIENCE.md for boundaries and the still-unimplemented per-record
+tracing milestone. Application 0.2.1 does not change engine 0.2.0 or saved-run schema 2.

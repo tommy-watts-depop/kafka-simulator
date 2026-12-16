@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.2.1 - Learning experience (2026-12-16)
+
+- Add pure, shared knowledge content for 26 concepts, controls, metrics and operations.
+- Add a current-state orientation panel and evidence-based investigation drawer.
+- Make the visual legend interactive, keyboard accessible and explanatory.
+- Add contextual help for every editable configuration and the four metric cards,
+  distinguishing Kafka defaults, starter presets, effective values and model inputs.
+- Add searchable, linked Knowledge Centre pages and isolated batching/ISR examples.
+- Add before/after scope explanations for recorded changes, including Autosolve.
+- Add Beginner/Engineering views and an eight-step interactive guided introduction.
+- Preserve engine 0.2.0, schema 2, v0.2 checkpoints/replay, and existing controls.
+- Retain live Kafka and honest per-record tracing as separate roadmap items.
+- Add 25 knowledge unit checks and 13 browser journeys (one new native-only
+  persistence journey), plus layout and keyboard coverage. See validation report.
+
+
 ## 0.2.0 - Partition expansion and assisted recovery
 
 - Added a validated IncreasePartitions command, dry-run placement preview, routing
